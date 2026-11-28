@@ -1,0 +1,68 @@
+1) =======================================================================================================
+python -m pytest -n 4 --dist=loadgroup -v -s --alluredir=reportallure --clean-alluredir ./tests
+==========================================================================================================
+
+
+
+================================================================================================================
+selenium==4.52.0 -> UI testing
+pytest==9.2.0 -> test runner
+openpyxl==3.1.5 -> for .xlsx file reader
+pytest-html==4.2.0 -> to generate html report
+pytest-xdist==3.8.0 -> parallel test execution
+pytest-dependency==0.6.1 -> if TC1 is dependent on TC2 or vice versa, but fails in parallel execution
+pytest-order==1.5.0 -> which order the test_* methods need to execute
+=================================================================================================================
+for headless mode just add in options which is a selenium builtin browser options
+
+options.add_argument("--headless=new")       # Enables headless mode
+options.add_argument("--window-size=1920,1080")  # Sets desktop viewport size in headless mode
+==================================================================================================================
+1. For "click()"
+The Best Condition: EC.element_to_be_clickable(locator)
+Why: To click an element safely, Selenium needs to verify more than just whether it exists. The element must be:
+     Present in the DOM.
+     Visible on the screen (not hidden).
+     Enabled (not greyed out or disabled).
+
+2. For "send_keys()" (Typing text)
+The Best Condition: EC.visibility_of_element_located(locator)` or (element_to_be_clickable)
+Why: You cannot type text into an input field unless it is actually rendered and visible on the screen.
+     visibility_of_element_located() ensures the element is present and has a valid height/width before sending keys.
+     **(Note: `element_to_be_clickable` also works here, but visibility is the semantic standard for input fields).
+
+3. For get_attribute("value") (Reading input text)
+The Best Condition: EC.visibility_of_element_located(locator) (or EC.presence_of_element_located(locator))
+Why: To read a value out of an input field,
+     the element just needs to be rendered on the page so its attributes can be scanned.
+
+4.
+When should you use "presence_of_element_located()" then?
+The only time elite frameworks rely on presence_of_element_located is for things that never appear visually on the UI,
+such as checking hidden CSRF tokens, backend meta-tags, or checking data stored inside hidden form inputs (type="hidden").
+
+5.
+### What about `presence_of_all_elements_located()`?
+* **When to use it:** You **rarely** use this for your 90% routine actions. `presence_of_all_elements_located`
+    (or singular `presence_of_element_located`) checks only if the HTML tag exists in the DOM code.
+    It **ignores** whether the element is hidden behind a banner or invisible.
+* **The main use case:** Validating dropdown lists (counting how many `<option>` tags loaded),
+    checking lists of search results, or verifying that a hidden element exists in the background.
+    For standard user actions (`click` and `type`), stick to `element_to_be_clickable` and `visibility_of_element_located`.
+
+
+====================== EXCEL ==============================
+#->
+sheet = workbook.active
+#->
+sheet = workbook.worksheets[1]
+sheet = workbook.worksheets[2]
+#->
+sheet = workbook["RegistrationData"]
+
+++++++++++++++++++++++++++++++++++++++++++++python -m pytest -v -s --html=reports/report.html
+
+
+
+
+
