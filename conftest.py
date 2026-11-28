@@ -26,8 +26,8 @@ def browser_instance(request) :
         }
         options.add_experimental_option("prefs", prefs)
         #------------------------------------------------------------headless mode
-        # options.add_argument("--headless=new")  # Enables headless mode
-        # options.add_argument("--window-size=1920,1080")  # Sets desktop viewport size in headless mode
+        options.add_argument("--headless=new")  # Enables headless mode
+        options.add_argument("--window-size=1920,1080")  # Sets desktop viewport size in headless mode
         # ------------------------------------------------------------
         service = Service(r"C:\Z_Python\PycharmProjects\AutomationExerciseProject\external_files\driver\chromedriver.exe")
         driver = webdriver.Chrome(options=options, service=service)

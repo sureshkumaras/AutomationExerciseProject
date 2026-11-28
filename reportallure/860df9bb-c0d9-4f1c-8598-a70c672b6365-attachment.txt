@@ -1,0 +1,1 @@
+skip test_logout_user[kunkuma@gmail.com] because it depends on register
