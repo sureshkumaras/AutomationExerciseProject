@@ -30,7 +30,7 @@ class TestRegistration(BaseCase):
         self.account_created_page.click_button_continue()
         #self.account_deleted_page.account_deleted_verify(user)
 
-    def qtest_failed_test_screen_shot(self):
+    def test_failed_test_screen_shot(self):
         logger.info("attaching failed screen shot")
         assert False
 

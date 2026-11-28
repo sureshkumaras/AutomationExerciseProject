@@ -19,7 +19,7 @@ class TestLoginInvalidAccount(BaseCase):
     users = read_excel_data(EXCEL_FILE) # data reads from Excel and stores as List[Dict]
     # -----------------------------------------------------------
     @pytest.mark.parametrize("user", users, ids=[user["email"] for user in users])
-    def qtest_login_invalid_user(self, user):
+    def test_login_invalid_user(self, user):
         self.home_page.open(self.url)
         self.home_page.verify_in_home_page()
         self.header_page.click_header_button_signup_login()
