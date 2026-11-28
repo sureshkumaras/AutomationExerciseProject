@@ -25,4 +25,4 @@ class TestLoginInvalidAccount(BaseCase):
         self.header_page.click_header_button_signup_login()
         assert "Login to your account" == self.login_signup_page.verify_login_visible()
         self.login_signup_page.login_user(user)
-        assert "Your email or password is incorrect!" == self.login_signup_page.login_error_message()
+        assert "Your email or password is incorrect!" == self.login_signup_page.verify_login_error_message()
