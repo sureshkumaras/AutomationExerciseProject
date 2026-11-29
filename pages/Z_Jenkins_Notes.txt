@@ -1,0 +1,187 @@
+# 1=======================================================================================================
+# This does only two things:
+# 1. Downloads your public GitHub repository into the Jenkins workspace.
+# 2. Displays the downloaded files in the Jenkins Console Output.
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout GitHub') {
+            steps {
+                git branch: 'master',
+                    url: 'https://github.com/sureshkumaras/AutomationExerciseProject.git'
+            }
+        }
+
+        stage('Check Download') {
+            steps {
+                bat 'dir'
+            }
+        }
+
+    }
+}
+
+
+# 2=======================================================================================================
+# Next step: Check Python, PIP availability in Jenkins
+# Before installing dependencies, let's verify that Jenkins can access Python & PIP.
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout GitHub') {
+            steps {
+                git branch: 'master',
+                    url: 'https://github.com/sureshkumaras/AutomationExerciseProject.git'
+            }
+        }
+
+        stage('Check Python') {
+            steps {
+                bat 'python --version'
+                bat 'python -m pip --version'
+            }
+        }
+    }
+}
+
+# 3=======================================================================================================
+# Next step: Create a virtual environment and install dependencies
+# 3rd
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout GitHub') {
+            steps {
+                git branch: 'master',
+                    url: 'https://github.com/sureshkumaras/AutomationExerciseProject.git'
+            }
+        }
+
+        stage('Create Virtual Environment') {
+            steps {
+                bat 'python -m venv .venv'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                bat '.venv\\Scripts\\python -m pip install --upgrade pip'
+                bat '.venv\\Scripts\\python -m pip install -r requirements.txt'
+            }
+        }
+    }
+}
+
+# 4======================================================================================================
+# Next step: Run one test through Jenkins
+# Before generating Allure reports, let's verify that Jenkins can execute your actual Selenium test.
+# I suggest starting with the same test file you've been running locally:
+# For now, don't add parallel execution (-n 4) or Allure reporting.'
+# Let's first confirm that the test runs successfully in Jenkins
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout GitHub') {
+            steps {
+                git branch: 'master',
+                    url: 'https://github.com/sureshkumaras/AutomationExerciseProject.git'
+            }
+        }
+
+        stage('Create Virtual Environment') {
+            steps {
+                bat 'python -m venv .venv'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                bat '.venv\\Scripts\\python -m pip install --upgrade pip'
+                bat '.venv\\Scripts\\python -m pip install -r requirements.txt'
+            }
+        }
+
+        stage('Run Pytest') {
+            steps {
+                bat '.venv\\Scripts\\python -m pytest -v -s ./tests/UI/test_case_7.py'
+            }
+        }
+    }
+}
+# 5=======================================================================================================
+# You have now completed the first end-to-end Jenkins execution of your Selenium project.
+# Next step: Generate and publish Allure reports
+# Currently, your test runs, but Jenkins does not yet generate or display an Allure report.
+#
+# We'll make two changes:
+# 1. Generate Allure result files when Pytest executes.
+# 2. Publish those results using the Jenkins Allure plugin.
+
+bat '.venv\\Scripts\\python -m pytest -v -s --alluredir=reportallure --clean-alluredir ./tests/UI/test_case_7.py'
+
+# Your reportallure folder should now contain the raw Allure result files, including test-result JSON files.
+# Next, we'll make Jenkins display the actual Allure dashboard instead of just storing those result files.
+# 6=======================================================================================================
+# Add the Allure publishing step
+    post {
+        always {
+            allure results: [[path: 'reportallure']]
+        }
+    }
+
+# Understand the new part ::
+#     post: Executes after the pipeline stages.
+#     always: Attempts to publish the report whether tests pass or fail.
+#     allure: Jenkins plugin generates and publishes the Allure dashboard.
+#     path: Points to your raw Allure results folder.
+# 7=======================================================================================================
+# parallel testing
+# add=>  -n 4 --dist=loadgroup
+# Z=====================================================================================================
+# +++++++++++++++++++++++++++++++++final job begin +++++++++++++++++++++++++++++++++++++++++++++++
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout GitHub') {
+            steps {
+                git branch: 'master',
+                url: 'https://github.com/sureshkumaras/AutomationExerciseProject.git'
+            }
+        }
+
+        stage('Create Virtual Environment') {
+            steps {
+                bat 'python -m venv .venv'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                bat '.venv\\Scripts\\python -m pip install --upgrade pip'
+                bat '.venv\\Scripts\\python -m pip install -r requirements.txt'
+            }
+        }
+
+        stage('Run Pytest') {
+            steps {
+                bat '.venv\\Scripts\\python -m pytest -n 4 --dist=loadgroup -v -s --alluredir=reportallure --clean-alluredir ./tests'
+            }
+        }
+    }
+
+    post {
+        always {
+            allure results: [[path: 'reportallure']]
+        }
+    }
+}
+# +++++++++++++++++++++++++++++++++final job end +++++++++++++++++++++++++++++++++++++++++++++++
+# =====================================================================================================

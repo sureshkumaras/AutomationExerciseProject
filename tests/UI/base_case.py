@@ -7,7 +7,7 @@ from pages.header_page import Header
 from pages.home_page import HomePage
 from pages.login_signup_page import LoginSignupPage
 from pages.signup_page import SignupPage
-from pages.test_cases_page import TestCasesPage
+from pages.tests_cases_page import TestCasesPage
 
 
 class BaseCase:
