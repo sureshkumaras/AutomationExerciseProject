@@ -1,3 +1,4 @@
+#UI testing
 selenium==4.52.0
 pytest==9.1.1
 openpyxl==3.1.5
@@ -5,4 +6,6 @@ pytest-xdist==3.8.0
 pytest-dependency==0.6.1
 pytest-order==1.5.0
 allure-pytest==2.16.2
-
+#API testing
+requests==2.34.2
+allure-python-commons

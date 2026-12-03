@@ -23,5 +23,6 @@ class TestLoginExistingUser(BaseCase):
         assert "Login to your account" == self.login_signup_page.verify_login_visible()
         self.login_signup_page.login_user(user)
         self.header_page.verify_logged_in_username(user)
+        # delete account extra not in TC design============================================
         self.header_page.click_delete_account()
         self.account_deleted_page.verify_account_deleted()

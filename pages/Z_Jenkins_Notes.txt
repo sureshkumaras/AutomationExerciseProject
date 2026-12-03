@@ -172,7 +172,9 @@ pipeline {
 
         stage('Run Pytest') {
             steps {
-                bat '.venv\\Scripts\\python -m pytest -n 4 --dist=loadgroup -v -s --alluredir=reportallure --clean-alluredir ./tests'
+                bat 'if exist reportallure rmdir /s /q reportallure'
+                bat 'mkdir reportallure'
+                bat '.venv\\Scripts\\python -m pytest -n 4 --dist=loadgroup -v -s --alluredir=reportallure ./tests'
             }
         }
     }

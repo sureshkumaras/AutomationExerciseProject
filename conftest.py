@@ -1,11 +1,13 @@
-import os
-
+# conftest.py
 import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 
+#=====================================================================================API testing
+BASE_URL = "https://automationexercise.com"
+
 #===================================================================================== driver variable
-# driver = None
+# driver = None //// driver = item.funcargs.get("browser_instance")
 #===================================================================================== set default browser/take from cmd
 def pytest_addoption(parser):
    parser.addoption(
