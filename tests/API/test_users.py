@@ -3,13 +3,13 @@ import pytest
 import logging
 import json
 import allure
-from api.api_client import APIClient
+from api.api_client_ae import APIClientAE
 
 logger = logging.getLogger(__name__)
 
 @pytest.fixture
 def api():
-    return APIClient()
+    return APIClientAE()
 
 #============================================================1 /api/productsList
 def test_1_get_all_products_list(api):

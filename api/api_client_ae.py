@@ -4,7 +4,7 @@ import requests
 from conftest import BASE_URL_AUTOMATION_EXERCISE
 
 
-class APIClient:
+class APIClientAE:
     def __init__(self):
         self.base_url = BASE_URL_AUTOMATION_EXERCISE
 

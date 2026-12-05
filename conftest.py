@@ -3,16 +3,33 @@ import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
 
-#=====================================================================================API testing
-BASE_URL = "https://automationexercise.com"
+from config.config_reader import get_base_url
 
+#=====================================================================================API testing
+BASE_URL_AUTOMATION_EXERCISE = "https://automationexercise.com"
+
+def pytest_addoption(parser):
+    parser.addoption(
+        "--browser_name", action="store", default="chrome", help="browser selection to run tests"
+    )
+    parser.addoption(
+        "--environ_name", action="store", default="UAT", help="Environment: QA or UAT"
+    )
+
+
+@pytest.fixture(scope="function")
+def base_url(request):
+    environment =  request.config.getoption("--environ_name")
+    return get_base_url(environment)
+
+@pytest.fixture
+def api(base_url):
+    from api.api_client_rsa import APIClientRSA
+    return APIClientRSA(base_url)
 #===================================================================================== driver variable
 # driver = None //// driver = item.funcargs.get("browser_instance")
-#===================================================================================== set default browser/take from cmd
-def pytest_addoption(parser):
-   parser.addoption(
-       "--browser_name", action="store", default="chrome", help="browser selection to run tests"
-   )
+
+
 #===================================================================================== origin of driver
 @pytest.fixture(scope="function")# autouse=False, because this fixture returns some value
 def browser_instance(request) :
