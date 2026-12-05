@@ -1,12 +1,12 @@
 # api_client.py
 import requests
 
-from conftest import BASE_URL
+from conftest import BASE_URL_AUTOMATION_EXERCISE
 
 
 class APIClient:
     def __init__(self):
-        self.base_url = BASE_URL
+        self.base_url = BASE_URL_AUTOMATION_EXERCISE
 
     def get(self, endpoint, params=None, headers=None):
         url = f"{self.base_url}{endpoint}"
