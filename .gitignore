@@ -1,0 +1,14 @@
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE = you generally don't want to upload your personal PyCharm settings to GitHub.
+.idea/
+
+# Virtual environments
+.venv/
+venv/
+
+# Allure reports
+reportallure/
