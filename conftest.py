@@ -8,7 +8,8 @@ from config.config_reader import get_base_url
 from utilities.excel_reader import read_excel_data
 
 #=====================================================================================API testing
-BASE_URL_AUTOMATION_EXERCISE = "https://automationexercise.com"
+# BASE_URL_AUTOMATION_EXERCISE = "https://automationexercise.com"
+project_root = Path(__file__).resolve().parent
 
 # Built-in pytest hook
 @pytest.hookimpl
@@ -63,7 +64,7 @@ def browser_instance(request) :
         options.add_argument("--headless=new")  # Enables headless mode
         options.add_argument("--window-size=1920,1080")  # Sets desktop viewport size in headless mode
         # ------------------------------------------------------------
-        service = Service(r"C:\Z_Python\PycharmProjects\AutomationExerciseProject\external_files\driver\chromedriver.exe")
+        service = Service(rf"{project_root}\external_files\driver\chromedriver.exe")
         driver = webdriver.Chrome(options=options, service=service)
         #--------------------------------------------------------- add blocks
         driver.execute_cdp_cmd("Network.enable", {})
@@ -115,6 +116,7 @@ def pytest_runtest_makereport(item, call):
             )
 # ====================================================allure ScreenShot hook impl end
 # ====================================================dynamic parameterization start
+
 # Built-in pytest hook
 @pytest.hookimpl
 def pytest_generate_tests(metafunc):
@@ -124,7 +126,7 @@ def pytest_generate_tests(metafunc):
     if marker and "user" in metafunc.fixturenames:
         env = metafunc.config.getoption("--ui_environ_name")
         file_name = marker.args[0]
-        project_root = Path(__file__).resolve().parent
+
 
         excel_file = (
             project_root
