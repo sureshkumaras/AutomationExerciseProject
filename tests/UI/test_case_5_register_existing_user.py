@@ -5,16 +5,17 @@ from utilities.excel_reader import read_excel_data
 
 
 class TestRegisterExistingUser(BaseCase):
-    url = "https://www.automationexercise.com/"
+    # url = "https://www.automationexercise.com/"
 
     #-----------------------------------------------------------
-    PROJECT_ROOT = Path(__file__).resolve().parents[2]
-    EXCEL_FILE = PROJECT_ROOT/"test_data"/"data_ui"/"RegisterExistingUser.xlsx"
-    users = read_excel_data(EXCEL_FILE) # data reads from Excel and stores as List[Dict]
-    # ----------------------------------------------------------
-    @pytest.mark.parametrize("user", users, ids=[user["name"] for user in users])
-    def test_register_existing_user(self, user):
-        self.home_page.open(self.url)
+    # PROJECT_ROOT = Path(__file__).resolve().parents[2]
+    # EXCEL_FILE = PROJECT_ROOT/"test_data"/"data_ui"/"RegisterExistingUser.xlsx"
+    # users = read_excel_data(EXCEL_FILE) # data reads from Excel and stores as List[Dict]
+    # # ----------------------------------------------------------
+    # @pytest.mark.parametrize("user", users, ids=[user["name"] for user in users])
+    @pytest.mark.excel("RegisterExistingUser.xlsx")
+    def test_register_existing_user(self, user, ui_base_url):
+        self.home_page.open(ui_base_url)
         self.home_page.verify_in_home_page()
         self.header_page.click_header_button_signup_login()
         assert "New User Signup!" == self.login_signup_page.verify_signup_visible()

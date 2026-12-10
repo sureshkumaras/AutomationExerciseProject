@@ -5,19 +5,20 @@ from utilities.excel_reader import read_excel_data
 
 
 class TestLoginExistingUser(BaseCase):
-    url = "https://www.automationexercise.com/"
+    # url = "https://www.automationexercise.com/"
 
     #-----------------------------------------------------------
-    PROJECT_ROOT = Path(__file__).resolve().parents[2]
-    EXCEL_FILE = PROJECT_ROOT / "test_data" / "data_ui" / "LoginExistingUser.xlsx"
-    users = read_excel_data(EXCEL_FILE)  # data reads from Excel and stores as List[Dict]
+    # PROJECT_ROOT = Path(__file__).resolve().parents[2]
+    # EXCEL_FILE = PROJECT_ROOT / "test_data" / "data_ui" / "LoginExistingUser.xlsx"
+    # users = read_excel_data(EXCEL_FILE)  # data reads from Excel and stores as List[Dict]
     # -----------------------------------------------------------
+    # @pytest.mark.parametrize("user", users, ids=[user["name"] for user in users])
     @pytest.mark.xdist_group("register_new_user")
     @pytest.mark.order(2)
     @pytest.mark.dependency(depends=["register"], scope="session")
-    @pytest.mark.parametrize("user", users, ids=[user["name"] for user in users])
-    def test_login_existing_user(self, user):
-        self.home_page.open(self.url)
+    @pytest.mark.excel("LoginExistingUser.xlsx")
+    def test_login_existing_user(self, user, ui_base_url):
+        self.home_page.open(ui_base_url)
         self.home_page.verify_in_home_page()
         self.header_page.click_header_button_signup_login()
         assert "Login to your account" == self.login_signup_page.verify_login_visible()

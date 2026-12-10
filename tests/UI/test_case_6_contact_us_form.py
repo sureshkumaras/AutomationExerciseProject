@@ -2,12 +2,11 @@ from tests.UI.base_case import BaseCase
 
 class TestLogoutUser(BaseCase):
 
-    url = "https://www.automationexercise.com/"
-    path = r"C:\Z_Python\PycharmProjects\AutomationExerciseProject\test_data\data_ui\UploadFile.txt"
-
     # -----------------------------------------------------------
-    def test_contact_us(self):
-        self.home_page.open(self.url)
+    def test_contact_us(self, ui_base_url, environment):
+        path = rf"C:\Z_Python\PycharmProjects\AutomationExerciseProject\test_data\data_ui\{environment}\UploadFile.txt"
+        print(path)
+        self.home_page.open(ui_base_url)
         assert self.home_page.verify_in_home_page()
         self.header_page.click_contact_us()
         assert "GET IN TOUCH" == self.contact_us_page.verify_in_contact_us_page()
@@ -16,7 +15,7 @@ class TestLogoutUser(BaseCase):
             "alien@gmail.com",
             "talking to alien",
             "Hi alien, How are you?",
-            self.path
+            path
         )
         self.contact_us_page.click_submit()
         self.contact_us_page.accept_alert_ok()
