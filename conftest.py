@@ -8,7 +8,7 @@ from config.config_reader import get_base_url
 from utilities.excel_reader import read_excel_data
 
 #=====================================================================================API testing
-# BASE_URL_AUTOMATION_EXERCISE = "https://automationexercise.com"
+BASE_URL_AUTOMATION_EXERCISE = "https://automationexercise.com"
 project_root = Path(__file__).resolve().parent
 
 # Built-in pytest hook
