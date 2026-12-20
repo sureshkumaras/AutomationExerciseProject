@@ -1,8 +1,7 @@
-from pathlib import Path
 import pytest
 from tests.UI.base_case import BaseCase
-from utilities.excel_reader import read_excel_data
-
+import logging
+logger = logging.getLogger(__name__)
 
 class TestLogoutUser(BaseCase):
 
@@ -18,6 +17,7 @@ class TestLogoutUser(BaseCase):
     # @pytest.mark.dependency(depends=["register"], scope="session")
     @pytest.mark.excel("LogoutExistingUser.xlsx")
     def test_logout_user(self, user, ui_base_url,    create_new_user_using_api, cleanup_registered_user):
+        logger.info("starting tc4")
         self.home_page.open(ui_base_url)
         self.home_page.verify_in_home_page()
         self.header_page.click_header_button_signup_login()
@@ -27,6 +27,7 @@ class TestLogoutUser(BaseCase):
         self.header_page.click_logout_account()
         user["account_created"] = True
         assert "Login to your account" == self.login_signup_page.verify_login_visible()
+        logger.info("starting tc4")
 
         #delete account extra not in TC design================ via api delete fixture
         # self.login_signup_page.login_user(user)

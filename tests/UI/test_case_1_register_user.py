@@ -23,6 +23,7 @@ class TestRegistration(BaseCase):
     # @pytest.mark.dependency(name="register", scope="session")
     @pytest.mark.excel("createuser.xlsx") #Dynamic parameterization
     def test_register_new_user_and_delete_account(self, user, ui_base_url, cleanup_registered_user):
+        logger.info("starting tc1")
         self.home_page.open(ui_base_url)
         self.home_page.verify_in_home_page()
         self.header_page.click_header_button_signup_login()
@@ -31,5 +32,6 @@ class TestRegistration(BaseCase):
         user["account_created"] = True
         assert self.account_created_page.is_account_created()
         self.account_created_page.click_button_continue()
+        logger.info("ending tc1")
 
         # self.account_deleted_page.account_deleted_verify(user)--> done in teardown stage using API

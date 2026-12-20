@@ -1,9 +1,12 @@
 from tests.UI.base_case import BaseCase
+import logging
+logger = logging.getLogger(__name__)
 
 class TestLogoutUser(BaseCase):
 
     # -----------------------------------------------------------
     def test_contact_us(self, ui_base_url, environment):
+        logger.info("starting tc6")
         path = rf"C:\Z_Python\PycharmProjects\AutomationExerciseProject\test_data\data_ui\{environment}\UploadFile.txt"
         print(path)
         self.home_page.open(ui_base_url)
@@ -23,4 +26,4 @@ class TestLogoutUser(BaseCase):
         assert self.contact_us_page.click_return_home_button()
 
         assert self.home_page.verify_in_home_page() ##############
-
+        logger.info("ending tc6")

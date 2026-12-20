@@ -31,4 +31,4 @@ class TestLoginExistingUser(BaseCase):
         # self.header_page.click_delete_account()
         user["account_created"] = True
         # self.account_deleted_page.verify_account_deleted()
-        logger.info("deleted tc2")
+        logger.info("end tc2")

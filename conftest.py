@@ -166,9 +166,6 @@ def cleanup_registered_user(api, user):
         logger.info("user Deleted through API -1")
 #=====================================================================
 
-import pytest
-from uuid import uuid4
-
 
 @pytest.fixture
 def create_new_user_using_api(api, user, cleanup_registered_user):
