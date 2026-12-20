@@ -163,7 +163,7 @@ def cleanup_registered_user(api, user):
         data = response.json()
         assert data["responseCode"] == 200
         assert data["message"] == "Account deleted!"
-        logger.info("user Deleted through API")
+        logger.info("user Deleted through API -1")
 #=====================================================================
 
 import pytest
@@ -200,7 +200,7 @@ def create_new_user_using_api(api, user, cleanup_registered_user):
     data = response.json()
     assert data["responseCode"] == 201
     assert data["message"] == "User created!"
-    logger.info("user Created through API")
+    logger.info("user Created through API +1")
 
     yield
 
