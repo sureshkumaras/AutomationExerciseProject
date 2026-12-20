@@ -1,14 +1,17 @@
 # conftest.py
+import logging
 from pathlib import Path
 
 import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
+
+from api.api_client_ae import APIClientAE
 from config.config_reader import get_base_url
 from utilities.excel_reader import read_excel_data
-
+logger = logging.getLogger(__name__)
 #=====================================================================================API testing
-BASE_URL_AUTOMATION_EXERCISE = "https://automationexercise.com"
+
 project_root = Path(__file__).resolve().parent
 
 # Built-in pytest hook
@@ -39,7 +42,7 @@ def api_base_url(request):
     return get_base_url(environment)
 
 @pytest.fixture
-def api(api_base_url):
+def api_rsa(api_base_url):
     from api.api_client_rsa import APIClientRSA
     return APIClientRSA(api_base_url)
 #=====================================================================================Excel file
@@ -94,8 +97,8 @@ def browser_instance(request) :
     yield driver
     driver.close()
     driver.quit()
-# =======================================================================driver end
-# ====================================================allure ScreenShot hook impl
+# ==================================================================driver end
+# ==================================================================allure ScreenShot hook impl
 import allure
 
 # Built-in pytest hook
@@ -115,6 +118,7 @@ def pytest_runtest_makereport(item, call):
                 attachment_type=allure.attachment_type.PNG
             )
 # ====================================================allure ScreenShot hook impl end
+
 # ====================================================dynamic parameterization start
 
 # Built-in pytest hook
@@ -127,7 +131,6 @@ def pytest_generate_tests(metafunc):
         env = metafunc.config.getoption("--ui_environ_name")
         file_name = marker.args[0]
 
-
         excel_file = (
             project_root
             / "test_data"
@@ -137,9 +140,7 @@ def pytest_generate_tests(metafunc):
         )
 
         if not excel_file.exists():
-            raise FileNotFoundError(
-                f"Excel file not found: {excel_file}"
-            )
+            raise FileNotFoundError(f"Excel file not found: {excel_file}")
 
         users = read_excel_data(excel_file)
 
@@ -149,4 +150,60 @@ def pytest_generate_tests(metafunc):
             ids=[user["name"] for user in users]
         )
 # ====================================================================dynamic parameterization end
+@pytest.fixture
+def api():
+    return APIClientAE()
+#====================================================================== # cleanup_registered_user
+@pytest.fixture
+def cleanup_registered_user(api, user):
+    yield
+    if user["account_created"] :
+        response = api.delete(endpoint="/api/deleteAccount", data={"email" : user["email"], "password" : user["password"]})
+        assert response.status_code == 200
+        data = response.json()
+        assert data["responseCode"] == 200
+        assert data["message"] == "Account deleted!"
+        logger.info("user Deleted through API")
+#=====================================================================
 
+import pytest
+from uuid import uuid4
+
+
+@pytest.fixture
+def create_new_user_using_api(api, user, cleanup_registered_user):
+
+    # Setup: Create user through API
+    response = api.post(endpoint="/api/createAccount",
+                        data={
+                                "name": user["name"],
+                                "email": user["email"],
+                                "password": user["password"],
+                                "title": user["title"],
+                                "birth_day": user["birth_day"],
+                                "birth_month": user["birth_month"],
+                                "birth_year": user["birth_year"],
+                                "firstname": user["firstname"],
+                                "lastname": user["lastname"],
+                                "company": user["company"],
+                                "address1": user["address1"],
+                                "address2": user["address2"],
+                                "country": user["country"],
+                                "zipcode": user["zipcode"],
+                                "state": user["state"],
+                                "city": user["city"],
+                                "mobile_number": user["mobile_number"]
+                            }
+                        )
+
+    logger.info(response.status_code)
+    data = response.json()
+    assert data["responseCode"] == 201
+    assert data["message"] == "User created!"
+    logger.info("user Created through API")
+
+    yield
+
+    # # Teardown: Delete user through API using --> cleanup_registered_user --> fixture
+
+#==================================================================================

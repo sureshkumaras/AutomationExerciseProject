@@ -1,8 +1,10 @@
-from pathlib import Path
-import pytest
-from tests.UI.base_case import BaseCase
-from utilities.excel_reader import read_excel_data
 
+import pytest
+
+import logging
+from tests.UI.base_case import BaseCase
+
+logger = logging.getLogger(__name__)
 
 class TestLoginExistingUser(BaseCase):
     # url = "https://www.automationexercise.com/"
@@ -14,10 +16,11 @@ class TestLoginExistingUser(BaseCase):
     # -----------------------------------------------------------
     # @pytest.mark.parametrize("user", users, ids=[user["name"] for user in users])
     @pytest.mark.xdist_group("register_new_user")
-    @pytest.mark.order(2)
-    @pytest.mark.dependency(depends=["register"], scope="session")
+    # @pytest.mark.order(2)
+    # @pytest.mark.dependency(depends=["register"], scope="session")
     @pytest.mark.excel("LoginExistingUser.xlsx")
-    def test_login_existing_user(self, user, ui_base_url):
+    def test_login_existing_user(self, user, ui_base_url, create_new_user_using_api, cleanup_registered_user):
+        logger.info("starting tc2")
         self.home_page.open(ui_base_url)
         self.home_page.verify_in_home_page()
         self.header_page.click_header_button_signup_login()
@@ -25,5 +28,7 @@ class TestLoginExistingUser(BaseCase):
         self.login_signup_page.login_user(user)
         self.header_page.verify_logged_in_username(user)
         # delete account extra not in TC design============================================
-        self.header_page.click_delete_account()
-        self.account_deleted_page.verify_account_deleted()
+        # self.header_page.click_delete_account()
+        user["account_created"] = True
+        # self.account_deleted_page.verify_account_deleted()
+        logger.info("deleted tc2")
