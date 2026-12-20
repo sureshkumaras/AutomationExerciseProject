@@ -1,6 +1,8 @@
 # Python cache
 __pycache__/
 *.py[cod]
+
+# Pytest
 .pytest_cache/
 
 # IDE = you generally don't want to upload your personal PyCharm settings to GitHub.
