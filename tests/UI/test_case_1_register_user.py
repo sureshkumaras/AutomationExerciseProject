@@ -21,6 +21,7 @@ class TestRegistration(BaseCase):
     @pytest.mark.xdist_group("register_new_user")
     # @pytest.mark.order(1)
     # @pytest.mark.dependency(name="register", scope="session")
+    @pytest.mark.smoke
     @pytest.mark.excel("createuser.xlsx") #Dynamic parameterization
     def test_register_new_user_and_delete_account(self, user, ui_base_url, cleanup_registered_user):
         logger.info("starting tc1")
