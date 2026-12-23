@@ -24,7 +24,7 @@ def pytest_addoption(parser):
         "--api_environ_name", action="store", default="API_UAT", help="Environment: QA or UAT"
     )
     parser.addoption(
-        "--ui_environ_name", action="store", default="UI_QA", help="Environment: QA or UAT"
+        "--ui_environ_name", action="store", default="UI_PROD", help="Environment: QA or UAT"
     )
 
 @pytest.fixture
