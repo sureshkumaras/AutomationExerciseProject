@@ -1,8 +1,8 @@
-1-> design and develop test cases using POM and Reusable Methods, Python, Pytest, Selenium, Requests
-2-> Logging in every tc
-3-> configure allure report to view result
+1-> design and develop test cases using POM, Reusable Methods, Headless browser execution, Python, Pytest, Selenium, Requests
+2-> configure allure report to view result
+3-> Logging in every tc
 4-> take screenshot on failure and attach in allure report
-5-> grpouping-> @pytest.mark.smoke
+5-> grouping-> @pytest.mark.smoke
 6-> grouping to run on same worker  @pytest.mark.xdist_group("register_new_user")
 7-> manage data on excel
 8-> configure different environment DEV, QA, PROD and manage different data sets for different environment
@@ -11,18 +11,18 @@
 11-> assertions used
 12-> Explicit waits and synchronization used using wrapper classes, - WebDriverWait, presence_of_element_located- visibility_of_element_located- element_to_be_clickable- invisibility_of_element_located
 13-> Negative test cases done
-14-> and edge cases simple need to implement
+14-> and edge cases simple need to implement-------------------------------------------------
 15-> API automation framework design implemented
 16-> Cross-browser testing done but not much important working in chrome
 17-> Parallel execution done pytest -n 2, --dist=loadgroup
-18-> Retry failed test cases(((((need to implement)))))))))
+18-> Retry failed test cases(((((need to implement)))))))))------------------------------------
 
-19-> CI/CD integration using Jenkins--> created one pipeline
-20-> Git and GitHub done uploaded to GitHub
+19-> Git and GitHub done uploaded to GitHub
+20-> CI/CD integration using Jenkins--> created one pipeline
 
 21-> test isolation is also done using setup and teardown
 
 
-
-
+API authentication and JSON schema validation.-------------------------------------------------
+API authentication and token handling----------------------------------------------------------
 
